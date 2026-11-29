@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeopleDesk | Admin Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #172554, #2563eb);
+            font-family: Arial, sans-serif;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 38px;
+            border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+
+        .brand {
+            color: #2563eb;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .form-control {
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .login-btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .login-btn:hover {
+            background: #1d4ed8;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="text-center mb-4">
+            <div class="brand">PeopleDesk</div>
+            <p class="subtitle">Employee Management System</p>
+            <h4 class="mt-4">Administrator Login</h4>
+            <p class="text-secondary">Sign in to access your workspace</p>
+        </div>
+
+        <div id="errorMessage" class="alert alert-danger d-none">
+            Invalid username or password.
+        </div>
+
+        <div id="logoutMessage" class="alert alert-success d-none">
+            You have been logged out successfully.
+        </div>
+
+        <form action="/login" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text"
+                       name="username"
+                       class="form-control"
+                       placeholder="Enter your username"
+                       required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Password</label>
+                <input type="password"
+                       name="password"
+                       class="form-control"
+                       placeholder="Enter your password"
+                       required>
+            </div>
+
+            <button type="submit" class="btn login-btn w-100">
+                Login
+            </button>
+
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="mb-1">Don't have an administrator account?</p>
+            <a href="/register.html" class="text-primary fw-bold">
+                Create Account
+            </a>
+        </div>
+
+        <p class="text-center text-secondary mt-4 mb-0"
+           style="font-size: 12px;">
+            © 2026 PeopleDesk. All rights reserved.
+        </p>
+
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get("error") === "true") {
+            document.getElementById("errorMessage")
+                    .classList.remove("d-none");
+        }
+
+        if (params.get("logout") === "true") {
+            document.getElementById("logoutMessage")
+                    .classList.remove("d-none");
+        }
+    </script>
+
+</body>
+</html>

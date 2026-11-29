@@ -1,0 +1,12 @@
+# Maven build files
+target/
+
+# Eclipse / STS temporary files
+.metadata/
+.sts4-cache/
+
+# Logs
+*.log
+
+# Local database credentials
+src/main/resources/application.properties
