@@ -2,6 +2,10 @@
 
 A full-stack mini project built with Spring Boot REST API, Spring Data JPA, MySQL, HTML5, Bootstrap 5 and Vanilla JavaScript.
 
+LIVE DEMO
+
+Live Application:https://peopledesk-employee-management-system-1.onrender.com/
+
 ## Requirements
 
 - JDK 17 or later
