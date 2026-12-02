@@ -122,5 +122,5 @@ After running the application, capture:
  
 
 ### Reports
-![Reports](screenshots/Reportpage.png)
+![Reports](screenshots/reportpage.png)
 
