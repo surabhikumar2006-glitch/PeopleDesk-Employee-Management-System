@@ -113,3 +113,14 @@ After running the application, capture:
 7. Salary report.
 8. MySQL Employee table.
 9. Postman or browser API response.
+
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/Dashboard.png)
+
+ 
+
+### Reports
+![Reports](screenshots/Reportpage.png)
+
