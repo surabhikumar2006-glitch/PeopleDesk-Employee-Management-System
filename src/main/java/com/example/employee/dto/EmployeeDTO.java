@@ -10,6 +10,7 @@ public class EmployeeDTO {
     private Integer empno;
 
     @NotBlank(message = "Employee name is required")
+    @Pattern(regexp = "^[\\p{L}][\\p{L}\\p{M} .'-]*$", message = "Employee name must contain letters only (spaces, dots, apostrophes and hyphens are allowed)")
     @Size(max = 100, message = "Employee name cannot exceed 100 characters")
     private String empName;
 

@@ -16,6 +16,7 @@ public class Employee {
     private Integer empno;
 
     @NotBlank(message = "Employee name is required")
+    @Pattern(regexp = "^[\\p{L}][\\p{L}\\p{M} .'-]*$", message = "Employee name must contain letters only (spaces, dots, apostrophes and hyphens are allowed)")
     @Size(max = 100, message = "Employee name cannot exceed 100 characters")
     @Column(name = "EmpName", nullable = false, length = 100)
     private String empName;

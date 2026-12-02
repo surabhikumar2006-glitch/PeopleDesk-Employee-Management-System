@@ -114,6 +114,10 @@ function validateEmployeeForm() {
   const salary = Number($('bsalary').value);
   const date = $('doj').value;
   const today = new Date().toISOString().slice(0,10);
+  const name = $('empName').value.trim();
+  const validName = /^[\p{L}][\p{L}\p{M} .'-]*$/u.test(name);
+  $('empName').setCustomValidity(validName ? '' : 'Employee name must contain letters only. Numbers and special characters are not allowed.');
+  if (!validName) $('empName').reportValidity();
   if (!Number.isFinite(salary) || salary <= 0) $('salaryError').textContent = 'Salary must be greater than zero.';
   if (date && date > today) $('doj').setCustomValidity('Date cannot be in the future.');
   else $('doj').setCustomValidity('');

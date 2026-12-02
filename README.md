@@ -113,23 +113,3 @@ After running the application, capture:
 7. Salary report.
 8. MySQL Employee table.
 9. Postman or browser API response.
-
-
-## Application Output Screenshots
-
-The following screenshots demonstrate the working of the PeopleDesk Employee Management System.
-
-### 1. Dashboard
-![Dashboard](screenshots/Dashboard.png)
-
-### 2. Admin Login
-![Admin Login](screenshots/loginpage.png)
-
-### 3. Admin Registration
-![Admin Registration](screenshots/registerpage.png)
-
- 
-### 7. Reports
-![Reports](screenshots/reportpage.png)
-
- 

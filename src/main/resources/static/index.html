@@ -1,831 +1,98 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PeopleDesk | Employee Management</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="/css/style.css">
-
-    <style>
-        /* Administrator dropdown */
-
-        .profile-row {
-            position: relative;
-        }
-
-        .profile-menu-btn {
-            background: transparent;
-            border: none;
-            color: #aab5cc;
-            font-size: 20px;
-            cursor: pointer;
-            padding: 6px 10px;
-            border-radius: 7px;
-        }
-
-        .profile-menu-btn:hover {
-            background: #30384d;
-            color: white;
-        }
-
-        .profile-dropdown {
-            display: none;
-            position: absolute;
-            bottom: 65px;
-            right: 0;
-            width: 190px;
-            background: #252d40;
-            border: 1px solid #3b455c;
-            border-radius: 10px;
-            padding: 7px;
-            z-index: 1050;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
-        }
-
-        .profile-dropdown.show {
-            display: block;
-        }
-
-        .profile-dropdown button {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 11px;
-            background: transparent;
-            border: none;
-            border-radius: 7px;
-            color: #e5e7eb;
-            text-align: left;
-            cursor: pointer;
-        }
-
-        .profile-dropdown button:hover {
-            background: #374158;
-        }
-
-        .profile-dropdown .logout-option {
-            color: #ff7777;
-        }
-
-        .profile-dropdown .dropdown-divider {
-            border-top: 1px solid #41495b;
-            margin: 5px 0;
-        }
-
-        /* Profile popup */
-
-        .profile-modal-icon {
-            width: 65px;
-            height: 65px;
-            border-radius: 50%;
-            background: #eeebff;
-            color: #6554e8;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 27px;
-            margin: 0 auto 15px;
-        }
-
-        .profile-detail {
-            background: #f7f8fc;
-            border: 1px solid #e8eaf2;
-            border-radius: 9px;
-            padding: 13px;
-            margin-bottom: 12px;
-        }
-
-        .profile-detail small {
-            display: block;
-            color: #8992a5;
-            margin-bottom: 4px;
-        }
-
-        .profile-detail strong {
-            color: #20283a;
-            overflow-wrap: anywhere;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeopleDesk | Employee Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
-
 <body>
-
 <div class="app-shell">
-
-    <aside class="sidebar" id="sidebar">
-
-        <a class="brand" href="#">
-            <span class="brand-mark">
-                <i class="bi bi-people-fill"></i>
-            </span>
-            <span>People<span class="brand-light">Desk</span></span>
-        </a>
-
-        <div class="side-label">WORKSPACE</div>
-
-        <a class="side-link active" href="#overview">
-            <i class="bi bi-grid-1x2-fill"></i> Overview
-        </a>
-
-        <a class="side-link" href="#employees">
-            <i class="bi bi-person-lines-fill"></i> Employees
-        </a>
-
-        <a class="side-link" href="#reports">
-            <i class="bi bi-bar-chart-line"></i> Reports
-        </a>
-
-        <div class="sidebar-bottom">
-
-            <div class="help-card">
-                <div class="help-icon">
-                    <i class="bi bi-lightbulb"></i>
-                </div>
-                <strong>People operations</strong>
-                <p>Keep employee records accurate and organized.</p>
-            </div>
-
-            <!-- ADMINISTRATOR PROFILE SECTION -->
-
-            <div class="profile-row">
-
-                <div class="avatar avatar-purple">AD</div>
-
-                <div class="profile-info">
-                    <strong id="sidebarAdminName">Administrator</strong>
-                    <small>Workspace admin</small>
-                </div>
-
-                <button type="button"
-                        class="profile-menu-btn ms-auto"
-                        id="profileMenuBtn"
-                        aria-label="Open administrator menu"
-                        aria-expanded="false">
-                    <i class="bi bi-three-dots"></i>
-                </button>
-
-                <div class="profile-dropdown" id="profileDropdown">
-
-                    <button type="button" id="viewProfileBtn">
-                        <i class="bi bi-person-circle"></i>
-                        Your Profile
-                    </button>
-
-                    <div class="dropdown-divider"></div>
-
-                    <form action="/logout" method="post">
-                        <button type="submit" class="logout-option">
-                            <i class="bi bi-box-arrow-right"></i>
-                            Logout
-                        </button>
-                    </form>
-
-                </div>
-            </div>
-
-        </div>
-    </aside>
-
-    <main class="main-area">
-
-        <header class="topbar">
-
-            <button class="btn-icon d-lg-none"
-                    id="menuToggle"
-                    aria-label="Toggle menu">
-                <i class="bi bi-list"></i>
-            </button>
-
-            <div class="breadcrumb-text">
-                Workspace
-                <i class="bi bi-chevron-right"></i>
-                <strong>Overview</strong>
-            </div>
-
-            <div class="topbar-right">
-                <span class="live-dot"></span>
-                <span class="system-label">System online</span>
-                <span class="top-divider"></span>
-                <div class="avatar avatar-purple">AD</div>
-            </div>
-
-        </header>
-
-        <div class="content-wrap">
-
-            <section class="welcome-row" id="overview">
-
-                <div>
-                    <div class="eyebrow">PEOPLE OPERATIONS / DASHBOARD</div>
-
-                    <h1>
-                        Employee overview
-                        <span class="title-dot">.</span>
-                    </h1>
-
-                    <p class="subheading">
-                        A clear view of your workforce, all in one place.
-                    </p>
-                </div>
-
-                <button class="btn btn-primary-custom" id="addTopBtn">
-                    <i class="bi bi-plus-lg me-2"></i>
-                    Add employee
-                </button>
-
-            </section>
-
-            <section class="stats-grid">
-
-                <article class="stat-card">
-                    <div class="stat-top">
-                        <span>Total employees</span>
-                        <span class="stat-icon icon-blue">
-                            <i class="bi bi-people"></i>
-                        </span>
-                    </div>
-                    <div class="stat-value" id="totalCount">—</div>
-                    <div class="stat-foot">
-                        <span class="stat-note">All saved records</span>
-                    </div>
-                </article>
-
-                <article class="stat-card">
-                    <div class="stat-top">
-                        <span>Male employees</span>
-                        <span class="stat-icon icon-violet">
-                            <i class="bi bi-person"></i>
-                        </span>
-                    </div>
-                    <div class="stat-value" id="maleCount">—</div>
-                    <div class="stat-foot">
-                        <span class="stat-note">Based on gender field</span>
-                    </div>
-                </article>
-
-                <article class="stat-card">
-                    <div class="stat-top">
-                        <span>Female employees</span>
-                        <span class="stat-icon icon-pink">
-                            <i class="bi bi-person-heart"></i>
-                        </span>
-                    </div>
-                    <div class="stat-value" id="femaleCount">—</div>
-                    <div class="stat-foot">
-                        <span class="stat-note">Based on gender field</span>
-                    </div>
-                </article>
-
-                <article class="stat-card">
-                    <div class="stat-top">
-                        <span>Average basic salary</span>
-                        <span class="stat-icon icon-green">
-                            <i class="bi bi-currency-rupee"></i>
-                        </span>
-                    </div>
-                    <div class="stat-value stat-money" id="averageSalary">—</div>
-                    <div class="stat-foot">
-                        <span class="stat-note">Across all employees</span>
-                    </div>
-                </article>
-
-            </section>
-
-            <section class="panel employee-panel" id="employees">
-
-                <div class="panel-heading">
-
-                    <div>
-                        <div class="eyebrow">DIRECTORY</div>
-                        <h2>Employee records</h2>
-                        <p>Manage employee information and keep your directory up to date.</p>
-                    </div>
-
-                    <button class="btn btn-primary-custom" id="addEmployeeBtn">
-                        <i class="bi bi-plus-lg me-2"></i>
-                        New employee
-                    </button>
-
-                </div>
-
-                <div class="toolbar">
-
-                    <div class="search-box">
-                        <i class="bi bi-search"></i>
-                        <input id="searchInput"
-                               type="search"
-                               placeholder="Search by name or employee ID..."
-                               aria-label="Search employees">
-                    </div>
-
-                    <div class="toolbar-actions">
-
-                        <select id="genderFilter"
-                                class="form-select filter-select"
-                                aria-label="Filter by gender">
-                            <option value="">All genders</option>
-                            <option>Male</option>
-                            <option>Female</option>
-                            <option>Other</option>
-                        </select>
-
-                        <button class="btn btn-outline-secondary btn-refresh"
-                                id="refreshBtn"
-                                title="Refresh records">
-                            <i class="bi bi-arrow-clockwise"></i>
-                        </button>
-
-                    </div>
-                </div>
-
-                <div class="table-responsive">
-
-                    <table class="table employee-table align-middle mb-0">
-
-                        <thead>
-                            <tr>
-                                <th>EMPLOYEE</th>
-                                <th>EMPLOYEE ID</th>
-                                <th>DATE OF JOINING</th>
-                                <th>GENDER</th>
-                                <th>BASIC SALARY</th>
-                                <th class="text-end">ACTIONS</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="employeeTableBody">
-                            <tr>
-                                <td colspan="6" class="loading-cell">
-                                    <span class="spinner-border spinner-border-sm me-2"></span>
-                                    Loading employee records...
-                                </td>
-                            </tr>
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-                <div class="table-footer">
-                    <span id="recordCount">Loading records...</span>
-                    <span class="footer-hint">
-                        <i class="bi bi-database-check me-1"></i>
-                        Connected to employee database
-                    </span>
-                </div>
-
-            </section>
-
-            <section class="panel reports-panel" id="reports">
-
-                <div class="panel-heading report-heading">
-
-                    <div>
-                        <div class="eyebrow">INSIGHTS</div>
-                        <h2>Employee reports</h2>
-                        <p>Run the required filters against saved employee records.</p>
-                    </div>
-
-                    <span class="report-tag">
-                        <i class="bi bi-activity me-1"></i>
-                        Live database queries
-                    </span>
-
-                </div>
-
-                <div class="report-grid">
-
-                    <form class="report-card" id="prefixForm">
-
-                        <div class="report-card-icon icon-blue">
-                            <i class="bi bi-fonts"></i>
-                        </div>
-
-                        <h3>Name prefix</h3>
-                        <p>Find employees whose names begin with a chosen letter.</p>
-
-                        <label for="prefixLetter">Starting letter</label>
-
-                        <div class="input-group">
-                            <input class="form-control"
-                                   id="prefixLetter"
-                                   maxlength="1"
-                                   placeholder="e.g. A"
-                                   required>
-
-                            <button class="btn btn-report" type="submit">
-                                Run report
-                                <i class="bi bi-arrow-right ms-1"></i>
-                            </button>
-                        </div>
-
-                    </form>
-
-                    <form class="report-card" id="experienceForm">
-
-                        <div class="report-card-icon icon-violet">
-                            <i class="bi bi-calendar2-check"></i>
-                        </div>
-
-                        <h3>Work experience</h3>
-                        <p>Find employees who joined at least the selected number of years ago.</p>
-
-                        <label for="experienceYears">Minimum years of service</label>
-
-                        <div class="input-group">
-                            <input class="form-control"
-                                   id="experienceYears"
-                                   type="number"
-                                   min="0"
-                                   max="60"
-                                   placeholder="e.g. 3"
-                                   required>
-
-                            <button class="btn btn-report" type="submit">
-                                Run report
-                                <i class="bi bi-arrow-right ms-1"></i>
-                            </button>
-                        </div>
-
-                    </form>
-
-                    <form class="report-card" id="salaryForm">
-
-                        <div class="report-card-icon icon-green">
-                            <i class="bi bi-cash-stack"></i>
-                        </div>
-
-                        <h3>Salary threshold</h3>
-                        <p>Find employees earning at or above a minimum basic salary.</p>
-
-                        <label for="minSalary">Minimum salary (₹)</label>
-
-                        <div class="input-group">
-                            <input class="form-control"
-                                   id="minSalary"
-                                   type="number"
-                                   min="0.01"
-                                   step="0.01"
-                                   placeholder="e.g. 30000"
-                                   required>
-
-                            <button class="btn btn-report" type="submit">
-                                Run report
-                                <i class="bi bi-arrow-right ms-1"></i>
-                            </button>
-                        </div>
-
-                    </form>
-
-                </div>
-
-                <div class="report-result d-none" id="reportResult">
-
-                    <div class="result-heading">
-
-                        <div>
-                            <span class="eyebrow">REPORT OUTPUT</span>
-                            <h3 id="reportTitle">Report results</h3>
-                        </div>
-
-                        <button class="btn btn-sm btn-light" id="clearReportBtn">
-                            <i class="bi bi-x-lg me-1"></i>
-                            Clear
-                        </button>
-
-                    </div>
-
-                    <div id="reportSummary" class="report-summary"></div>
-
-                </div>
-
-            </section>
-
-            <footer class="page-footer">
-                <span>
-                    PeopleDesk
-                    <span class="footer-separator">·</span>
-                    Employee Management System
-                </span>
-                <span>Built with Spring Boot & Bootstrap</span>
-            </footer>
-
-        </div>
-    </main>
-</div>
-
-
-<!-- EMPLOYEE ADD / EDIT MODAL -->
-
-<div class="modal fade"
-     id="employeeModal"
-     tabindex="-1"
-     aria-labelledby="employeeModalTitle"
-     aria-hidden="true">
-
-    <div class="modal-dialog modal-dialog-centered">
-
-        <div class="modal-content custom-modal">
-
-            <div class="modal-header">
-
-                <div>
-                    <div class="eyebrow">EMPLOYEE DIRECTORY</div>
-                    <h2 class="modal-title" id="employeeModalTitle">Add employee</h2>
-                    <p class="modal-subtitle">Enter the employee details below.</p>
-                </div>
-
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                        aria-label="Close"></button>
-
-            </div>
-
-            <form id="employeeForm" novalidate>
-
-                <div class="modal-body">
-
-                    <input type="hidden" id="empno">
-
-                    <div class="mb-3">
-                        <label class="form-label" for="empName">
-                            Full name <span class="required">*</span>
-                        </label>
-                        <input class="form-control"
-                               id="empName"
-                               maxlength="100"
-                               placeholder="Enter full name"
-                               required>
-                        <div class="invalid-feedback">Please enter an employee name.</div>
-                    </div>
-
-                    <div class="row g-3">
-
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label" for="doj">
-                                Date of joining <span class="required">*</span>
-                            </label>
-                            <input class="form-control"
-                                   type="date"
-                                   id="doj"
-                                   required>
-                            <div class="invalid-feedback">Choose a valid date (not in the future).</div>
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label" for="gender">
-                                Gender <span class="required">*</span>
-                            </label>
-                            <select class="form-select" id="gender" required>
-                                <option value="">Select gender</option>
-                                <option>Male</option>
-                                <option>Female</option>
-                                <option>Other</option>
-                            </select>
-                            <div class="invalid-feedback">Please select a gender.</div>
-                        </div>
-
-                    </div>
-
-                    <div class="mb-2">
-                        <label class="form-label" for="bsalary">
-                            Basic salary (₹) <span class="required">*</span>
-                        </label>
-
-                        <div class="input-group">
-                            <span class="input-group-text">₹</span>
-                            <input class="form-control"
-                                   type="number"
-                                   id="bsalary"
-                                   min="0.01"
-                                   max="99999999.99"
-                                   step="0.01"
-                                   placeholder="e.g. 35000.00"
-                                   required>
-                        </div>
-
-                        <div class="invalid-feedback d-block" id="salaryError"></div>
-                    </div>
-
-                    <div class="form-note">
-                        <i class="bi bi-shield-check me-2"></i>
-                        Fields marked with * are required. Data is saved to the MySQL database.
-                    </div>
-
-                </div>
-
-                <div class="modal-footer">
-
-                    <button type="button"
-                            class="btn btn-light"
-                            data-bs-dismiss="modal">
-                        Cancel
-                    </button>
-
-                    <button type="submit"
-                            class="btn btn-primary-custom"
-                            id="saveEmployeeBtn">
-                        <i class="bi bi-check2 me-1"></i>
-                        Save employee
-                    </button>
-
-                </div>
-
-            </form>
-        </div>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark"><i class="bi bi-people-fill"></i></span><span>People<span class="brand-light">Desk</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="side-link active" href="#overview"><i class="bi bi-grid-1x2-fill"></i> Overview</a>
+    <a class="side-link" href="#employees"><i class="bi bi-person-lines-fill"></i> Employees</a>
+    <a class="side-link" href="#reports"><i class="bi bi-bar-chart-line"></i> Reports</a>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon"><i class="bi bi-lightbulb"></i></div><strong>People operations</strong><p>Keep employee records accurate and organized.</p></div>
+      <div class="profile-row"><div class="avatar avatar-purple">AD</div><div><strong>Administrator</strong><small>Workspace admin</small></div><i class="bi bi-three-dots ms-auto"></i></div>
     </div>
-</div>
+  </aside>
 
+  <main class="main-area">
+    <header class="topbar">
+      <button class="btn-icon d-lg-none" id="menuToggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+      <div class="breadcrumb-text">Workspace <i class="bi bi-chevron-right"></i> <strong>Overview</strong></div>
+      <div class="topbar-right"><span class="live-dot"></span><span class="system-label">System online</span><span class="top-divider"></span><div class="avatar avatar-purple">AD</div></div>
+    </header>
 
-<!-- DELETE EMPLOYEE MODAL -->
+    <div class="content-wrap">
+      <section class="welcome-row" id="overview">
+        <div><div class="eyebrow">PEOPLE OPERATIONS / DASHBOARD</div><h1>Employee overview<span class="title-dot">.</span></h1><p class="subheading">A clear view of your workforce, all in one place.</p></div>
+        <button class="btn btn-primary-custom" id="addTopBtn"><i class="bi bi-plus-lg me-2"></i>Add employee</button>
+      </section>
 
-<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total employees</span><span class="stat-icon icon-blue"><i class="bi bi-people"></i></span></div><div class="stat-value" id="totalCount">—</div><div class="stat-foot"><span class="stat-note">All saved records</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Male employees</span><span class="stat-icon icon-violet"><i class="bi bi-person"></i></span></div><div class="stat-value" id="maleCount">—</div><div class="stat-foot"><span class="stat-note">Based on gender field</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Female employees</span><span class="stat-icon icon-pink"><i class="bi bi-person-heart"></i></span></div><div class="stat-value" id="femaleCount">—</div><div class="stat-foot"><span class="stat-note">Based on gender field</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Average basic salary</span><span class="stat-icon icon-green"><i class="bi bi-currency-rupee"></i></span></div><div class="stat-value stat-money" id="averageSalary">—</div><div class="stat-foot"><span class="stat-note">Across all employees</span></div></article>
+      </section>
 
-    <div class="modal-dialog modal-dialog-centered modal-sm">
-
-        <div class="modal-content custom-modal delete-modal">
-
-            <div class="delete-symbol">
-                <i class="bi bi-trash3"></i>
-            </div>
-
-            <h3>Delete employee?</h3>
-            <p id="deleteMessage">This action cannot be undone.</p>
-
-            <div class="d-flex gap-2 mt-3">
-
-                <button class="btn btn-light flex-fill" data-bs-dismiss="modal">
-                    Cancel
-                </button>
-
-                <button class="btn btn-danger flex-fill" id="confirmDeleteBtn">
-                    Delete
-                </button>
-
-            </div>
-
+      <section class="panel employee-panel" id="employees">
+        <div class="panel-heading"><div><div class="eyebrow">DIRECTORY</div><h2>Employee records</h2><p>Manage employee information and keep your directory up to date.</p></div><button class="btn btn-primary-custom" id="addEmployeeBtn"><i class="bi bi-plus-lg me-2"></i>New employee</button></div>
+        <div class="toolbar">
+          <div class="search-box"><i class="bi bi-search"></i><input id="searchInput" type="search" placeholder="Search by name or employee ID..." aria-label="Search employees"></div>
+          <div class="toolbar-actions"><select id="genderFilter" class="form-select filter-select" aria-label="Filter by gender"><option value="">All genders</option><option>Male</option><option>Female</option><option>Other</option></select><button class="btn btn-outline-secondary btn-refresh" id="refreshBtn" title="Refresh records"><i class="bi bi-arrow-clockwise"></i></button></div>
         </div>
-    </div>
-</div>
-
-
-<!-- YOUR PROFILE MODAL -->
-
-<div class="modal fade" id="adminProfileModal" tabindex="-1" aria-hidden="true">
-
-    <div class="modal-dialog modal-dialog-centered modal-sm">
-
-        <div class="modal-content custom-modal">
-
-            <div class="modal-header">
-                <h5 class="modal-title">Your Profile</h5>
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                        aria-label="Close"></button>
-            </div>
-
-            <div class="modal-body text-center">
-
-                <div class="profile-modal-icon">
-                    <i class="bi bi-person-fill"></i>
-                </div>
-
-                <h5 id="profileFullName">Administrator</h5>
-                <p class="text-muted small">Workspace Administrator</p>
-
-                <div class="profile-detail text-start">
-                    <small>Username</small>
-                    <strong id="profileUsername">Loading...</strong>
-                </div>
-
-                <div class="profile-detail text-start">
-                    <small>Account type</small>
-                    <strong>Administrator</strong>
-                </div>
-
-                <div class="profile-detail text-start">
-                    <small>Account status</small>
-                    <strong class="text-success">Active</strong>
-                </div>
-
-            </div>
-
-            <div class="modal-footer">
-                <button type="button"
-                        class="btn btn-primary-custom w-100"
-                        data-bs-dismiss="modal">
-                    Close
-                </button>
-            </div>
-
+        <div class="table-responsive">
+          <table class="table employee-table align-middle mb-0">
+            <thead><tr><th>EMPLOYEE</th><th>EMPLOYEE ID</th><th>DATE OF JOINING</th><th>GENDER</th><th>BASIC SALARY</th><th class="text-end">ACTIONS</th></tr></thead>
+            <tbody id="employeeTableBody"><tr><td colspan="6" class="loading-cell"><span class="spinner-border spinner-border-sm me-2"></span>Loading employee records...</td></tr></tbody>
+          </table>
         </div>
-    </div>
-</div>
+        <div class="table-footer"><span id="recordCount">Loading records...</span><span class="footer-hint"><i class="bi bi-database-check me-1"></i>Connected to employee database</span></div>
+      </section>
 
-
-<!-- TOAST MESSAGE -->
-
-<div class="toast-container position-fixed top-0 end-0 p-3">
-
-    <div id="appToast"
-         class="toast app-toast"
-         role="alert"
-         aria-live="assertive"
-         aria-atomic="true">
-
-        <div class="d-flex">
-
-            <div class="toast-body" id="toastMessage">
-                Message
-            </div>
-
-            <button type="button"
-                    class="btn-close me-2 m-auto"
-                    data-bs-dismiss="toast"
-                    aria-label="Close"></button>
-
+      <section class="panel reports-panel" id="reports">
+        <div class="panel-heading report-heading"><div><div class="eyebrow">INSIGHTS</div><h2>Employee reports</h2><p>Run the required filters against saved employee records.</p></div><span class="report-tag"><i class="bi bi-activity me-1"></i>Live database queries</span></div>
+        <div class="report-grid">
+          <form class="report-card" id="prefixForm"><div class="report-card-icon icon-blue"><i class="bi bi-fonts"></i></div><h3>Name prefix</h3><p>Find employees whose names begin with a chosen letter.</p><label for="prefixLetter">Starting letter</label><div class="input-group"><input class="form-control" id="prefixLetter" maxlength="1" placeholder="e.g. A" required><button class="btn btn-report" type="submit">Run report <i class="bi bi-arrow-right ms-1"></i></button></div></form>
+          <form class="report-card" id="experienceForm"><div class="report-card-icon icon-violet"><i class="bi bi-calendar2-check"></i></div><h3>Work experience</h3><p>Find employees who joined at least the selected number of years ago.</p><label for="experienceYears">Minimum years of service</label><div class="input-group"><input class="form-control" id="experienceYears" type="number" min="0" max="60" placeholder="e.g. 3" required><button class="btn btn-report" type="submit">Run report <i class="bi bi-arrow-right ms-1"></i></button></div></form>
+          <form class="report-card" id="salaryForm"><div class="report-card-icon icon-green"><i class="bi bi-cash-stack"></i></div><h3>Salary threshold</h3><p>Find employees earning at or above a minimum basic salary.</p><label for="minSalary">Minimum salary (₹)</label><div class="input-group"><input class="form-control" id="minSalary" type="number" min="0.01" step="0.01" placeholder="e.g. 30000" required><button class="btn btn-report" type="submit">Run report <i class="bi bi-arrow-right ms-1"></i></button></div></form>
         </div>
+        <div class="report-result d-none" id="reportResult"><div class="result-heading"><div><span class="eyebrow">REPORT OUTPUT</span><h3 id="reportTitle">Report results</h3></div><button class="btn btn-sm btn-light" id="clearReportBtn"><i class="bi bi-x-lg me-1"></i>Clear</button></div><div id="reportSummary" class="report-summary"></div></div>
+      </section>
+      <footer class="page-footer"><span>PeopleDesk <span class="footer-separator">·</span> Employee Management System</span><span>Built with Spring Boot & Bootstrap</span></footer>
     </div>
+  </main>
 </div>
 
+<div class="modal fade" id="employeeModal" tabindex="-1" aria-labelledby="employeeModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content custom-modal">
+    <div class="modal-header"><div><div class="eyebrow">EMPLOYEE DIRECTORY</div><h2 class="modal-title" id="employeeModalTitle">Add employee</h2><p class="modal-subtitle">Enter the employee details below.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <form id="employeeForm" novalidate>
+      <div class="modal-body"><input type="hidden" id="empno">
+        <div class="mb-3"><label class="form-label" for="empName">Full name <span class="required">*</span></label><input class="form-control" id="empName" maxlength="100" placeholder="Enter full name" autocomplete="off" required><div class="invalid-feedback">Enter a valid name using letters only. Spaces, dots, apostrophes and hyphens are allowed.</div></div>
+        <div class="row g-3"><div class="col-md-6 mb-3"><label class="form-label" for="doj">Date of joining <span class="required">*</span></label><input class="form-control" type="date" id="doj" required><div class="invalid-feedback">Choose a valid date (not in the future).</div></div><div class="col-md-6 mb-3"><label class="form-label" for="gender">Gender <span class="required">*</span></label><select class="form-select" id="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select><div class="invalid-feedback">Please select a gender.</div></div></div>
+        <div class="mb-2"><label class="form-label" for="bsalary">Basic salary (₹) <span class="required">*</span></label><div class="input-group"><span class="input-group-text">₹</span><input class="form-control" type="number" id="bsalary" min="0.01" max="99999999.99" step="0.01" placeholder="e.g. 35000.00" required></div><div class="invalid-feedback d-block" id="salaryError"></div></div>
+        <div class="form-note"><i class="bi bi-shield-check me-2"></i>Fields marked with * are required. Data is saved to the MySQL database.</div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary-custom" id="saveEmployeeBtn"><i class="bi bi-check2 me-1"></i>Save employee</button></div>
+    </form>
+  </div></div>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-sm"><div class="modal-content custom-modal delete-modal"><div class="delete-symbol"><i class="bi bi-trash3"></i></div><h3>Delete employee?</h3><p id="deleteMessage">This action cannot be undone.</p><div class="d-flex gap-2 mt-3"><button class="btn btn-light flex-fill" data-bs-dismiss="modal">Cancel</button><button class="btn btn-danger flex-fill" id="confirmDeleteBtn">Delete</button></div></div></div></div>
+
+<div class="toast-container position-fixed top-0 end-0 p-3"><div id="appToast" class="toast app-toast" role="alert" aria-live="assertive" aria-atomic="true"><div class="d-flex"><div class="toast-body" id="toastMessage">Message</div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
 <script src="/js/app.js"></script>
-
-<script>
-    // Administrator three-dot menu
-
-    const profileMenuBtn = document.getElementById("profileMenuBtn");
-    const profileDropdown = document.getElementById("profileDropdown");
-
-    profileMenuBtn.addEventListener("click", function (event) {
-        event.stopPropagation();
-
-        profileDropdown.classList.toggle("show");
-
-        const isOpen = profileDropdown.classList.contains("show");
-        profileMenuBtn.setAttribute("aria-expanded", isOpen);
-    });
-
-    // Close menu when clicking outside
-
-    document.addEventListener("click", function (event) {
-        if (!profileDropdown.contains(event.target) &&
-            !profileMenuBtn.contains(event.target)) {
-
-            profileDropdown.classList.remove("show");
-            profileMenuBtn.setAttribute("aria-expanded", "false");
-        }
-    });
-
-    // Open administrator profile
-
-    document.getElementById("viewProfileBtn").addEventListener("click", async function () {
-
-        profileDropdown.classList.remove("show");
-        profileMenuBtn.setAttribute("aria-expanded", "false");
-
-        const profileModal = new bootstrap.Modal(
-            document.getElementById("adminProfileModal")
-        );
-
-        profileModal.show();
-
-        try {
-            const response = await fetch("/api/auth/me");
-
-            if (!response.ok) {
-                throw new Error("Could not load administrator details");
-            }
-
-            const admin = await response.json();
-
-            document.getElementById("profileUsername").textContent =
-                admin.username || "Not available";
-
-            // The current /api/auth/me endpoint returns username.
-            // Full name will be displayed after the backend profile endpoint
-            // is updated to return fullName.
-
-        } catch (error) {
-            document.getElementById("profileUsername").textContent =
-                "Unable to load";
-            console.error(error);
-        }
-    });
-</script>
-
 </body>
 </html>
