@@ -120,15 +120,14 @@ After running the application, capture:
 
 ## Screenshots
 
+ 
 ### Dashboard
 ![Dashboard](screenshots/Dashboard.png)
-
- 
 
 ### Reports
 ![Reports](screenshots/reportpage.png)
 
-### Reports
-![Reports](screenshots/Employee Directory.png)
+### Employee Directory
+![Employee Directory](screenshots/Employee%20Directory.png)
 
 
