@@ -128,3 +128,7 @@ After running the application, capture:
 ### Reports
 ![Reports](screenshots/reportpage.png)
 
+### Reports
+![Reports](screenshots/Employee Directory.png)
+
+
